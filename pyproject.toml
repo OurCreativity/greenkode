@@ -23,7 +23,7 @@ classifiers = [
 
 [tool.poetry.dependencies]
 python = "^3.8"
-codecarbon = "^2.2.0"
+codecarbon = ">=2.2,<4.0"
 rich = "^13.0.0"
 colorama = "^0.4.6"
 typer = "^0.9.0"
