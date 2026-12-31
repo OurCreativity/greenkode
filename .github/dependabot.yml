@@ -1,0 +1,41 @@
+# Pembaruan rutin digabung jadi satu PR per minggu. Lompatan versi besar dipisah
+# karena lebih sering merusak kode.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Jakarta
+    labels: [dependensi]
+    ignore:
+      # Ditahan supaya issue #1 (tugas pemula) nggak keburu beres oleh bot.
+      # Hapus bagian ini setelah issue #1 ditutup.
+      - dependency-name: typer
+    groups:
+      python-rutin:
+        update-types: [minor, patch]
+      python-besar:
+        update-types: [major]
+      python-keamanan:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Jakarta
+    labels: [dependensi]
+    groups:
+      actions-rutin:
+        update-types: [minor, patch]
+      actions-besar:
+        update-types: [major]
+      actions-keamanan:
+        applies-to: security-updates
+        patterns: ["*"]
